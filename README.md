@@ -25,10 +25,12 @@ git tag 1.0.0 origin/main && git push origin 1.0.0
 
 ## Cluster rollout
 
-1. Apply `wise-aws-terraform-bootstrap` (GHA trust) and `wise-k8s` terraform (IRSA role)
-2. Merge `wise-k8s` kustomize — ConfigMap ships with **`dryRun: true`**
-3. Verify CronJob logs for `would_delete` actions
-4. Set **`dryRun: false`** in the ConfigMap when satisfied
+**Complete (2026-08-01).** CronJob on wise-k8s, daily 03:00 UTC, **`dryRun: false`**.
+
+Operational notes:
+
+- Docker Hub PAT in SSM must include **Read, write, delete** — see [`docs/PRODUCT.md`](docs/PRODUCT.md#docker-hub-token-scope-locked)
+- Manual run: `kubectl create job … --from=cronjob/dockerhub-image-retention -n dockerhub-image-retention`
 
 ## Configuration
 
